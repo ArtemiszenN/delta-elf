@@ -12,7 +12,7 @@ make
 
 Use new destinations for compression and extraction. Regenerate any prototype raw BSDIFF40 patches with the current compressor. See [Delta ELF 1.0](deltaelf_format.md) for the binary layout.
 
-- Compression writes a 136-byte header and the library-generated BSDIFF40 payload. It needs space for both a temporary patch and the final container during assembly.
+- Compression writes a 136-byte header and the library-generated BSDIFF40 payload. Both go directly into one temporary output file, which is published after the patch header is checked.
 - Extraction verifies the base and reconstructed target using file sizes and SHA-256. It publishes the executable with mode 0700 only after verification.
 - Verification checks the supplied target against the header independently of the base and payload. Use trusted containers. The embedded hashes do not authenticate the publisher.
 

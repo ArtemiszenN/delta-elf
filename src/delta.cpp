@@ -26,7 +26,7 @@ Offset number(const Byte* p) {
   return p[7] & 128 ? -n : n;
 }
 
-void write_all(int fd, const Byte* data, int size) {
+void write_all(int fd, const Byte* data, std::size_t size) {
   while (size) {
     ssize_t n = write(fd, data, size);
     if (n < 0 && errno == EINTR) {
