@@ -1,0 +1,21 @@
+# Compiled tools and build artifacts
+/delf-compress
+/delf-compress.new
+/delf-extract
+/delf-verify
+*.o
+/build/
+/.cache/
+
+# Local dependency sources
+/.deps/
+
+# Generated executables and deltas
+/demo
+*.delta
+*.deltaelf
+*.tmp.??????
+
+# Local examples and provisional smoke tests
+/examples/
+/tests/
