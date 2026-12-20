@@ -60,7 +60,11 @@ namespace {
 void compress(const char* base, const char* target, const char* destination) {
   Identity original = identify(base);
   Identity result   = identify(target);
-  Output   patch(destination);
+
+  Output out(destination);
+  write_header(out.fd, original, result);
+
+  Output patch(destination);
   generate_patch(base, target, patch.path.c_str());
   std::ifstream in(patch.path, std::ios::binary);
   Byte          h[32];
@@ -68,9 +72,8 @@ void compress(const char* base, const char* target, const char* destination) {
             && !std::memcmp(h, "BSDIFF40", 8) && number(h + 24) > 0
             && Size(number(h + 24)) == result.size,
       "unexpected BSDIFF40 output");
+
   in.seekg(0);
-  Output out(destination);
-  write_header(out.fd, original, result);
   Block buffer;
   while (in.read(reinterpret_cast<char*>(buffer.data()), buffer.size())
          || in.gcount()) {
