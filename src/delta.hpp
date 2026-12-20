@@ -1,6 +1,5 @@
 #pragma once
 #include <array>
-#include <cstddef>
 #include <cstdint>
 
 namespace deltaelf {
@@ -25,5 +24,5 @@ void   check(bool ok, const char* message = "invalid BSDIFF40 patch");
 Offset number(const Byte* p);
 Header read_header(const char* path, Operation operation);
 void   write_header(int fd, const Identity& base, const Identity& target);
-void   write_all(int fd, const Byte* data, std::size_t size);
+void   write_all(int fd, const Byte* data, int size);
 } // namespace deltaelf
